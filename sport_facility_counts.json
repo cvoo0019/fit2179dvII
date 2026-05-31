@@ -1,0 +1,99 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "width": "container",
+  "height": 400,
+
+  "title": {
+    "text": "Top 12 Sports by Number of Facilities in Victoria",
+    "fontSize": 15,
+    "font": "Georgia",
+    "color": "#1b5e20",
+    "anchor": "start"
+  },
+
+  "data": {
+    "url": "srv_ifmd_all-facilities.csv"
+  },
+
+  "transform": [
+    {
+      "filter": "datum['Sports Played'] != null && datum['Sports Played'] != ''"
+    },
+    {
+      "aggregate": [
+        {
+          "op": "count",
+          "as": "facility_count"
+        }
+      ],
+      "groupby": ["Sports Played"]
+    },
+    {
+      "window": [
+        {
+          "op": "row_number",
+          "as": "rank"
+        }
+      ],
+      "sort": [
+        {
+          "field": "facility_count",
+          "order": "descending"
+        }
+      ]
+    },
+    {
+      "filter": "datum.rank <= 12"
+    }
+  ],
+
+  "mark": {
+    "type": "bar",
+    "cornerRadiusTopRight": 4,
+    "cornerRadiusBottomRight": 4
+  },
+
+  "encoding": {
+    "y": {
+      "field": "Sports Played",
+      "type": "nominal",
+      "sort": "-x",
+      "title": "Sport",
+      "axis": {
+        "labelFontSize": 11,
+        "titleFontSize": 12
+      }
+    },
+    "x": {
+      "field": "facility_count",
+      "type": "quantitative",
+      "title": "Number of Facilities",
+      "axis": {
+        "labelFontSize": 11,
+        "titleFontSize": 12
+      }
+    },
+    "color": {
+      "field": "facility_count",
+      "type": "quantitative",
+      "scale": {
+        "scheme": "greens"
+      },
+      "legend": null
+    },
+    "tooltip": [
+      { "field": "Sports Played", "type": "nominal", "title": "Sport" },
+      { "field": "facility_count", "type": "quantitative", "title": "Number of Facilities" }
+    ]
+  },
+
+  "config": {
+    "view": { "stroke": null },
+    "background": "#fafaf7"
+  },
+  "autosize":{
+    "type":"fit",
+    "contains":"padding"
+  }
+}

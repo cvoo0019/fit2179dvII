@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Is Victoria Sporty? — Sport Participation Dashboard</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <!-- Vega / Vega-Lite / Vega-Embed -->
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+
+  <!-- Dashboard Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- ============================================================
+       HERO HEADER
+       ============================================================ -->
+  <div class="hero">
+    <div class="hero-icon"></div>
+    <h1>Is Victoria Sporty?</h1>
+    <p class="subtitle">
+      Exploring sport participation rates and the accessibility of sporting
+      facilities across Victoria, Australia.
+    </p>
+
+    <!-- Key stat pills pulled from data -->
+    <div class="hero-stats">
+      <div class="stat-box">
+        <span class="stat-number">51.6%</span>
+        <span class="stat-label">Recreational Walking</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number">35%</span>
+        <span class="stat-label">Fitness / Gym</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number">9,500+</span>
+        <span class="stat-label">Facility Records</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number">17.3%</span>
+        <span class="stat-label">Running / Jogging</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       SECTION 1 — WHERE DO PEOPLE PLAY?
+       ============================================================ -->
+  <div class="section">
+
+    <div class="section-header">
+      <span class="section-number">Section 1</span>
+      <h2>Where Do People Play?</h2>
+      <p>
+        Victoria has thousands of sport facilities spread across the state.
+        The maps below reveal how access to sport concentrates around metropolitan
+        Melbourne and major regional centres, while rural areas remain underserved.
+      </p>
+    </div>
+
+    <!-- Insight callout boxes -->
+    <div class="insight-row">
+      <div class="insight-box">
+        <div class="insight-icon"></div>
+        <div class="insight-title">Metro Concentration</div>
+        <p>Sport facilities cluster heavily in Greater Melbourne, with high density in the inner and eastern suburbs.</p>
+      </div>
+      <div class="insight-box">
+        <div class="insight-icon"></div>
+        <div class="insight-title">Cricket Dominates</div>
+        <p>Cricket has the most facilities statewide (1,500+ records), followed closely by Outdoor Tennis and AFL.</p>
+      </div>
+      <div class="insight-box">
+        <div class="insight-icon"></div>
+        <div class="insight-title">Regional Hubs</div>
+        <p>Warrnambool, Horsham, and Shepparton lead regional Victoria with the highest facility counts outside Melbourne.</p>
+      </div>
+    </div>
+
+       <!-- Chart 1 + Chart 2: Density map with Melbourne inset overlaid in top-right corner -->
+    <div class="map-inset-wrapper">
+      <div id="density_map"></div>
+      <div class="inset-map" id="facility_type_map"></div>
+    </div>
+    <p class="chart-caption" style="margin-bottom: 28px;">
+      Each dot represents a sport facility record. Overlapping dots indicate high facility density —
+      the darker the cluster, the more facilities in that area. <strong>Inset:</strong> Greater Melbourne zoomed in, coloured by sport type.
+      <br /><strong>Data source:</strong> Sport and Recreation Victoria — Infrastructure and Facility Management Database (IFMD).
+    </p>
+
+    <!-- Chart 3 + Chart 4: Top suburbs + Top sports — same row, full container width -->
+    <div class="chart-row-2">
+      <div class="chart-card">
+        <div id="suburb_bar"></div>
+        <p class="chart-caption">
+          Warrnambool leads all Victorian suburbs in total facility records,
+          reflecting its strong regional sport culture and large recreation reserve network.
+        </p>
+      </div>
+      <div class="chart-card">
+        <div id="sport_facility_counts"></div>
+        <p class="chart-caption">
+          Cricket's extensive club and ground network accounts for over 1,500 facility records — nearly
+          30% more than outdoor tennis, the second most-represented sport.
+        </p>
+      </div>
+    </div>
+ 
+  </div><!-- /section 1 -->
+
+
+  <!-- ============================================================
+       SECTION 2 — WHAT SPORTS DO PEOPLE PLAY?
+       ============================================================ -->
+  <div class="section">
+
+    <div class="section-header">
+      <span class="section-number">Section 2</span>
+      <h2>What Sports Do Victorians Play?</h2>
+      <p>
+        Participation rates reveal a very different picture to facility counts.
+        Recreational walking, gym workouts, and running dominate — sports that need
+        little infrastructure — while team sports trail behind.
+      </p>
+    </div>
+
+    <div class="narrative">
+      <p>
+        <strong>Over half (51.6%) of Victorians walk recreationally</strong>, making it by far the most
+        popular physical activity in the state. Fitness centres and gyms attract 35% of the population,
+        and running/jogging engages 17.3%. Organised team sports — while culturally prominent —
+        have much lower participation rates: Australian Football at 3.8%, Tennis at 5.1%, and
+        Cricket at 2.8%.
+      </p>
+    </div>
+
+       <!-- Chart 5 + Chart 7: Top sports bar + Gender donut — same row -->
+    <div class="chart-row-2">
+      <div class="chart-card">
+        <div id="top_sports"></div>
+        <p class="chart-caption">
+          Walking and gym workouts dominate participation, reflecting a preference for
+          individual, flexible sport activities over structured team sports.
+        </p>
+      </div>
+      <div class="chart-card">
+        <div id="gender_donut"></div>
+        <p class="chart-caption">
+          Victoria's overall sport participation is nearly evenly split between males and females,
+          though the types of sports differ significantly by gender.
+        </p>
+      </div>
+    </div>
+
+    <!-- Chart 6: Gender dumbbell — full width -->
+    <div class="chart-full chart-card">
+      <div id="gender_chart"></div>
+      <p class="chart-caption">
+        <span style="color:#1565c0; font-weight:600;">● Blue = Male</span> &nbsp;
+        <span style="color:#c62828; font-weight:600;">● Red = Female</span> &nbsp;
+        The wider the gap, the larger the gender difference.
+        Males participate more in Australian Football, Cricket, and Golf;
+        Females lead in Walking, Swimming, and Yoga.
+      </p>
+    </div>
+
+    <!-- Chart 9: Bubble scatter -->
+    <div class="chart-full chart-card">
+      <div id="sport_scatter"></div>
+      <p class="chart-caption">
+        Sports above the diagonal line are more female-dominated; those below are more male-dominated.
+        Walking (Recreational) and Fitness/Gym (large bubbles) sit close to the diagonal,
+        reflecting near-equal gender appeal. Each bubble's size represents total participation rate.
+      </p>
+    </div>
+
+    <!-- Chart 8: Heatmap — full width -->
+    <div class="chart-full chart-card">
+      <div id="age_chart"></div>
+      <p class="chart-caption">
+        Darker green cells indicate higher participation for that sport in that age group.
+        Fitness/Gym and Walking dominate across nearly all ages,
+        while Basketball and Football peak sharply in the 15–24 bracket and fade with age.
+      </p>
+    </div>
+
+  </div><!-- /section 2 -->
+
+
+  <!-- ============================================================
+       SECTION 3 — THE CITY OF SPORT: AGE TRENDS
+       ============================================================ -->
+  <div class="section">
+
+    <div class="section-header">
+      <span class="section-number">Section 3</span>
+      <h2>How Does Sport Participation Change With Age?</h2>
+      <p>
+        Age is one of the strongest predictors of which sports Victorians play.
+        Younger Victorians favour high-intensity team sports; older residents gravitate towards
+        low-impact individual activities like walking, swimming, and golf.
+      </p>
+    </div>
+
+    <div class="narrative">
+      <p>
+        <strong>AFL vs Tennis</strong> tells an interesting story: AFL participation drops steeply after
+        age 25 — it is very much a young person's sport requiring high physical intensity.
+        Tennis, by contrast, shows a remarkably flat participation curve from ages 15 to 54,
+        illustrating why it earns the title of <em>"sport for a lifetime."</em>
+      </p>
+    </div>
+
+    <!-- Chart 10: AFL vs Tennis line chart -->
+    <div class="chart-full chart-card">
+      <div id="afl_tennis_age"></div>
+      <p class="chart-caption">
+        <span style="color:#e65100; font-weight:600;">— Australian Football</span> &nbsp;
+        <span style="color:#1565c0; font-weight:600;">— Tennis</span> &nbsp;
+        AFL peaks with the 15–17 age group and declines sharply thereafter.
+        Tennis maintains relatively stable participation across middle-age groups before declining after 55.
+      </p>
+    </div>
+
+    <!-- Chart 11: Top 5 sports multi-line -->
+    <div class="chart-full chart-card">
+      <div id="multi_sport_age"></div>
+      <p class="chart-caption">
+        Recreational Walking rises steadily with age, peaking in the 55–64 bracket.
+        Fitness/Gym and Running are popular among younger Victorians (18–34) but decline from middle age.
+        Swimming remains remarkably consistent across all age groups.
+        Cycling peaks in the 45–54 bracket, reflecting its appeal to middle-aged Victorians.
+      </p>
+    </div>
+
+  </div><!-- /section 3 -->
+
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <div class="footer">
+    <p>
+      <strong>Data Sources:</strong>
+      Sport and Recreation Victoria — Infrastructure and Facility Management Database (IFMD);
+      Sport and Recreation Victoria — Sport Participation Survey.
+      &nbsp;|&nbsp;
+      <strong>Author:</strong> FIT2179 Student, Monash University, 2026.
+      &nbsp;|&nbsp;
+      Visualisation created using
+      <a href="https://vega.github.io/vega-lite/" target="_blank">Vega-Lite v5</a>.
+      &nbsp;|&nbsp;
+      AI tools used for grammar and code assistance (acknowledged per Learn HQ guidelines).
+    </p>
+  </div>
+
+</div><!-- /container -->
+
+<script src="main.js"></script>
+</body>
+</html>

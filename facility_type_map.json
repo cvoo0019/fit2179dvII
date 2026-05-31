@@ -1,0 +1,122 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 260,
+  "height": 200,
+  "title": {
+    "text": "Greater Melbourne",
+    "fontSize": 10,
+    "font": "Georgia",
+    "color": "#1b5e20",
+    "anchor": "start"
+  },
+  "projection": {
+    "type": "mercator",
+    "center": [
+      145.0,
+      -37.81
+    ],
+    "scale": 105000
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "vic_localities.json",
+        "format": {
+          "type": "topojson",
+          "feature": "vic_localities"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": "#f1f8e9",
+        "stroke": "#c5e1a5",
+        "strokeWidth": 0.4
+      }
+    },
+    {
+      "data": {
+        "url": "srv_ifmd_all-facilities.csv"
+      },
+      "transform": [
+        {
+          "filter": "datum.Latitude != null && datum.Longitude != null && datum.Latitude != '' && datum.Longitude != ''"
+        },
+        {
+          "filter": "datum.Latitude > -38.5 && datum.Latitude < -37.3 && datum.Longitude > 144.4 && datum.Longitude < 145.7"
+        },
+        {
+          "filter": "datum['Sports Played'] == 'Cricket' || datum['Sports Played'] == 'Tennis (Outdoor)' || datum['Sports Played'] == 'Australian Rules Football' || datum['Sports Played'] == 'Netball' || datum['Sports Played'] == 'Soccer' || datum['Sports Played'] == 'Swimming'"
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "opacity": 0.7,
+        "size": 30
+      },
+      "encoding": {
+        "longitude": {
+          "field": "Longitude",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "Latitude",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "Sports Played",
+          "type": "nominal",
+          "title": "Sport Type",
+          "scale": {
+            "domain": [
+              "Australian Rules Football",
+              "Cricket",
+              "Tennis (Outdoor)",
+              "Netball",
+              "Soccer",
+              "Swimming"
+            ],
+            "range": [
+              "#e65100",
+              "#1565c0",
+              "#2e7d32",
+              "#ad1457",
+              "#6a1b9a",
+              "#00838f"
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "titleFontSize": 8,
+            "labelFontSize": 8,
+            "symbolSize": 40,
+            "columns": 3
+          }
+        },
+        "tooltip": [
+          {
+            "field": "Facility Name",
+            "type": "nominal",
+            "title": "Facility"
+          },
+          {
+            "field": "Suburb/Town",
+            "type": "nominal",
+            "title": "Suburb"
+          },
+          {
+            "field": "Sports Played",
+            "type": "nominal",
+            "title": "Sport"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "background": "transparent",
+    "padding": 6
+  }
+}

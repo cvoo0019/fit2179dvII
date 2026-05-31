@@ -1,0 +1,132 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "width": 480,
+  "height": 400,
+
+  "title": {
+    "text": "Male vs Female Sport Participation in Victoria",
+    "fontSize": 15,
+    "font": "Georgia",
+    "color": "#1b5e20",
+    "anchor": "start"
+  },
+
+  "data": {
+    "url": "sport-participation.csv"
+  },
+
+  "transform": [
+    {
+      "filter": "datum.Total != null && datum.Total != '' && test(/%$/, datum.Total)"
+    },
+    {
+      "calculate": "toNumber(slice(datum.Males, 0, length(datum.Males)-1))",
+      "as": "males_num"
+    },
+    {
+      "calculate": "toNumber(slice(datum.Females, 0, length(datum.Females)-1))",
+      "as": "females_num"
+    },
+    {
+      "calculate": "toNumber(slice(datum.Total, 0, length(datum.Total)-1))",
+      "as": "total_num"
+    },
+    {
+      "filter": "datum.total_num > 0"
+    },
+    {
+      "window": [
+        { "op": "row_number", "as": "rank" }
+      ],
+      "sort": [
+        { "field": "total_num", "order": "descending" }
+      ]
+    },
+    { "filter": "datum.rank <= 15" }
+  ],
+
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 2,
+        "color": "#cccccc"
+      },
+      "encoding": {
+        "y": {
+          "field": "Sport",
+          "type": "nominal",
+          "sort": "-x",
+          "title": "Sport"
+        },
+        "x": {
+          "field": "males_num",
+          "type": "quantitative"
+        },
+        "x2": { "field": "females_num" }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "size": 90,
+        "filled": true
+      },
+      "encoding": {
+        "y": {
+          "field": "Sport",
+          "type": "nominal",
+          "sort": "-x",
+          "title": "Sport",
+          "axis": {
+            "labelFontSize": 11,
+            "titleFontSize": 12
+          }
+        },
+        "x": {
+          "field": "males_num",
+          "type": "quantitative",
+          "title": "Participation Rate (%)",
+          "axis": {
+            "labelFontSize": 11,
+            "titleFontSize": 12
+          }
+        },
+        "color": { "value": "#1565c0" },
+        "tooltip": [
+          { "field": "Sport", "type": "nominal", "title": "Sport" },
+          { "field": "Males", "type": "nominal", "title": "Male Rate" }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "size": 90,
+        "filled": true
+      },
+      "encoding": {
+        "y": {
+          "field": "Sport",
+          "type": "nominal",
+          "sort": "-x"
+        },
+        "x": {
+          "field": "females_num",
+          "type": "quantitative"
+        },
+        "color": { "value": "#c62828" },
+        "tooltip": [
+          { "field": "Sport", "type": "nominal", "title": "Sport" },
+          { "field": "Females", "type": "nominal", "title": "Female Rate" }
+        ]
+      }
+    }
+  ],
+
+  "config": {
+    "view": { "stroke": null },
+    "background": "#fafaf7"
+  }
+}

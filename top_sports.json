@@ -1,0 +1,93 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "width": 420,
+  "height": 380,
+
+  "title": {
+    "text": "Top 10 Sports by Participation Rate in Victoria",
+    "fontSize": 15,
+    "font": "Georgia",
+    "color": "#1b5e20",
+    "anchor": "start"
+  },
+
+  "data": {
+    "url": "sport-participation.csv"
+  },
+
+  "transform": [
+    {
+      "filter": "datum.Total != null && datum.Total != '' && test(/%$/, datum.Total)"
+    },
+    {
+      "calculate": "toNumber(slice(datum.Total, 0, length(datum.Total)-1))",
+      "as": "total_num"
+    },
+    {
+      "filter": "datum.total_num > 0"
+    },
+    {
+      "window": [
+        {
+          "op": "row_number",
+          "as": "rank"
+        }
+      ],
+      "sort": [
+        {
+          "field": "total_num",
+          "order": "descending"
+        }
+      ]
+    },
+    {
+      "filter": "datum.rank <= 10"
+    }
+  ],
+
+  "mark": {
+    "type": "bar",
+    "cornerRadiusTopRight": 4,
+    "cornerRadiusBottomRight": 4
+  },
+
+  "encoding": {
+    "y": {
+      "field": "Sport",
+      "type": "nominal",
+      "sort": "-x",
+      "title": "Sport",
+      "axis": {
+        "labelFontSize": 11,
+        "titleFontSize": 12
+      }
+    },
+    "x": {
+      "field": "total_num",
+      "type": "quantitative",
+      "title": "Participation Rate (%)",
+      "axis": {
+        "labelFontSize": 11,
+        "titleFontSize": 12
+      }
+    },
+    "color": {
+      "field": "total_num",
+      "type": "quantitative",
+      "scale": {
+        "scheme": "greens"
+      },
+      "legend": null
+    },
+    "tooltip": [
+      { "field": "Sport", "type": "nominal", "title": "Sport" },
+      { "field": "Total", "type": "nominal", "title": "Participation Rate" }
+    ]
+  },
+
+  "config": {
+    "view": { "stroke": null },
+    "background": "#fafaf7"
+  }
+}

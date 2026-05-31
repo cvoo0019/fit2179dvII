@@ -1,0 +1,58 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "width": 360,
+  "height": 360,
+
+  "title": {
+    "text": "Overall Gender Participation Split",
+    "fontSize": 15,
+    "font": "Georgia",
+    "color": "#1b5e20",
+    "anchor": "middle"
+  },
+
+  "data": {
+    "values": [
+      { "Gender": "Male", "Total_Participants": 2868965 },
+      { "Gender": "Female", "Total_Participants": 2942327 }
+    ]
+  },
+
+  "mark": {
+    "type": "arc",
+    "innerRadius": 60,
+    "outerRadius": 120,
+    "stroke": "white",
+    "strokeWidth": 2
+  },
+
+  "encoding": {
+    "theta": {
+      "field": "Total_Participants",
+      "type": "quantitative"
+    },
+    "color": {
+      "field": "Gender",
+      "type": "nominal",
+      "scale": {
+        "domain": ["Male", "Female"],
+        "range": ["#1565c0", "#c62828"]
+      },
+      "legend": {
+        "orient": "bottom",
+        "titleFontSize": 12,
+        "labelFontSize": 11
+      }
+    },
+    "tooltip": [
+      { "field": "Gender", "type": "nominal", "title": "Gender" },
+      { "field": "Total_Participants", "type": "quantitative", "title": "Participants", "format": "," }
+    ]
+  },
+
+  "config": {
+    "view": { "stroke": null },
+    "background": "#fafaf7"
+  }
+}

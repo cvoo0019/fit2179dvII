@@ -1,0 +1,111 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "width": 520,
+  "height": 420,
+
+  "title": {
+    "text": "Sport Participation by Age Group (Heatmap)",
+    "fontSize": 15,
+    "font": "Georgia",
+    "color": "#1b5e20",
+    "anchor": "start"
+  },
+
+  "data": {
+    "url": "sport-participation.csv"
+  },
+
+  "transform": [
+    {
+      "filter": "datum.Total != null && datum.Total != '' && test(/%$/, datum.Total)"
+    },
+    {
+      "calculate": "toNumber(slice(datum.Total, 0, length(datum.Total)-1))",
+      "as": "total_num"
+    },
+    {
+      "filter": "datum.total_num > 0"
+    },
+    {
+      "window": [
+        { "op": "row_number", "as": "rank" }
+      ],
+      "sort": [
+        { "field": "total_num", "order": "descending" }
+      ]
+    },
+    { "filter": "datum.rank <= 18" },
+    {
+      "fold": [
+        " 15-17",
+        " 18-24",
+        " 25-34",
+        " 35-44",
+        " 45-54",
+        " 55-64",
+        " 65+"
+      ],
+      "as": ["age_group", "participation"]
+    },
+    {
+      "calculate": "toNumber(slice(datum.Total, 0, length(datum.Total)-1))",
+      "as": "total_num"
+    },
+    {
+      "calculate": "trim(datum.age_group)",
+      "as": "age_label"
+    }
+  ],
+
+  "mark": {
+    "type": "rect",
+    "stroke": "white",
+    "strokeWidth": 1.5
+  },
+
+  "encoding": {
+    "x": {
+      "field": "age_label",
+      "type": "ordinal",
+      "title": "Age Group",
+      "sort": ["15-17", "18-24", "25-34", "35-44", "45-54", "55-64", "65+"],
+      "axis": {
+        "labelFontSize": 11,
+        "titleFontSize": 12
+      }
+    },
+    "y": {
+      "field": "Sport",
+      "type": "nominal",
+      "sort": { "field": "total_num", "order": "descending" },
+      "title": "Sport",
+      "axis": {
+        "labelFontSize": 10,
+        "titleFontSize": 12
+      }
+    },
+    "color": {
+      "field": "total_num",
+      "type": "quantitative",
+      "scale": {
+        "scheme": "greens"
+      },
+      "title": "Rate (%)",
+      "legend": {
+        "titleFontSize": 11,
+        "labelFontSize": 10
+      }
+    },
+    "tooltip": [
+      { "field": "Sport", "type": "nominal", "title": "Sport" },
+      { "field": "age_label", "type": "nominal", "title": "Age Group" },
+      { "field": "total_num", "type": "quantitative", "title": "Rate (%)", "format": ".1f" }
+    ]
+  },
+
+  "config": {
+    "view": { "stroke": null },
+    "background": "#fafaf7"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "width": 560,
+  "height": 300,
+
+  "title": {
+    "text": "Top 5 Popular Sports: Participation Rate Across Age Groups",
+    "fontSize": 15,
+    "font": "Georgia",
+    "color": "#1b5e20",
+    "anchor": "start"
+  },
+
+  "data": {
+    "values": [
+      {"Age": "15-17", "Sport": "Walking (Recreational)", "Rate": 29.4},
+      {"Age": "18-24", "Sport": "Walking (Recreational)", "Rate": 33.7},
+      {"Age": "25-34", "Sport": "Walking (Recreational)", "Rate": 44.1},
+      {"Age": "35-44", "Sport": "Walking (Recreational)", "Rate": 47.4},
+      {"Age": "45-54", "Sport": "Walking (Recreational)", "Rate": 60.0},
+      {"Age": "55-64", "Sport": "Walking (Recreational)", "Rate": 69.6},
+      {"Age": "65+",   "Sport": "Walking (Recreational)", "Rate": 59.7},
+
+      {"Age": "15-17", "Sport": "Fitness/Gym", "Rate": 36.1},
+      {"Age": "18-24", "Sport": "Fitness/Gym", "Rate": 43.6},
+      {"Age": "25-34", "Sport": "Fitness/Gym", "Rate": 42.1},
+      {"Age": "35-44", "Sport": "Fitness/Gym", "Rate": 37.3},
+      {"Age": "45-54", "Sport": "Fitness/Gym", "Rate": 33.0},
+      {"Age": "55-64", "Sport": "Fitness/Gym", "Rate": 30.5},
+      {"Age": "65+",   "Sport": "Fitness/Gym", "Rate": 25.7},
+
+      {"Age": "15-17", "Sport": "Running/Jogging", "Rate": 30.5},
+      {"Age": "18-24", "Sport": "Running/Jogging", "Rate": 27.8},
+      {"Age": "25-34", "Sport": "Running/Jogging", "Rate": 27.7},
+      {"Age": "35-44", "Sport": "Running/Jogging", "Rate": 20.7},
+      {"Age": "45-54", "Sport": "Running/Jogging", "Rate": 16.4},
+      {"Age": "55-64", "Sport": "Running/Jogging", "Rate": 8.3},
+      {"Age": "65+",   "Sport": "Running/Jogging", "Rate": 2.4},
+
+      {"Age": "15-17", "Sport": "Swimming", "Rate": 12.7},
+      {"Age": "18-24", "Sport": "Swimming", "Rate": 13.4},
+      {"Age": "25-34", "Sport": "Swimming", "Rate": 14.3},
+      {"Age": "35-44", "Sport": "Swimming", "Rate": 16.6},
+      {"Age": "45-54", "Sport": "Swimming", "Rate": 14.8},
+      {"Age": "55-64", "Sport": "Swimming", "Rate": 14.6},
+      {"Age": "65+",   "Sport": "Swimming", "Rate": 8.1},
+
+      {"Age": "15-17", "Sport": "Cycling", "Rate": 6.8},
+      {"Age": "18-24", "Sport": "Cycling", "Rate": 6.8},
+      {"Age": "25-34", "Sport": "Cycling", "Rate": 7.2},
+      {"Age": "35-44", "Sport": "Cycling", "Rate": 10.2},
+      {"Age": "45-54", "Sport": "Cycling", "Rate": 12.8},
+      {"Age": "55-64", "Sport": "Cycling", "Rate": 12.7},
+      {"Age": "65+",   "Sport": "Cycling", "Rate": 6.4}
+    ]
+  },
+
+  "mark": {
+    "type": "line",
+    "point": {
+      "filled": true,
+      "size": 60
+    },
+    "strokeWidth": 2.5
+  },
+
+  "encoding": {
+    "x": {
+      "field": "Age",
+      "type": "ordinal",
+      "title": "Age Group",
+      "sort": ["15-17", "18-24", "25-34", "35-44", "45-54", "55-64", "65+"],
+      "axis": {
+        "labelFontSize": 11,
+        "titleFontSize": 12
+      }
+    },
+    "y": {
+      "field": "Rate",
+      "type": "quantitative",
+      "title": "Participation Rate (%)",
+      "axis": {
+        "labelFontSize": 11,
+        "titleFontSize": 12
+      }
+    },
+    "color": {
+      "field": "Sport",
+      "type": "nominal",
+      "scale": {
+        "domain": ["Walking (Recreational)", "Fitness/Gym", "Running/Jogging", "Swimming", "Cycling"],
+        "range": ["#1b5e20", "#e65100", "#1565c0", "#00838f", "#ad1457"]
+      },
+      "legend": {
+        "title": "Sport",
+        "titleFontSize": 11,
+        "labelFontSize": 10,
+        "orient": "right"
+      }
+    },
+    "tooltip": [
+      { "field": "Sport", "type": "nominal", "title": "Sport" },
+      { "field": "Age", "type": "nominal", "title": "Age Group" },
+      { "field": "Rate", "type": "quantitative", "title": "Rate (%)" }
+    ]
+  },
+
+  "config": {
+    "view": { "stroke": null },
+    "background": "#fafaf7"
+  }
+}

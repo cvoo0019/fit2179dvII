@@ -1,0 +1,88 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "width": 560,
+  "height": 320,
+
+  "title": {
+    "text": "AFL vs Tennis: Participation Rate by Age Group",
+    "fontSize": 15,
+    "font": "Georgia",
+    "color": "#1b5e20",
+    "anchor": "start"
+  },
+
+  "data": {
+    "values": [
+      {"Age": "15-17", "Sport": "Australian Football", "Rate": 9.8},
+      {"Age": "18-24", "Sport": "Australian Football", "Rate": 8.7},
+      {"Age": "25-34", "Sport": "Australian Football", "Rate": 7.4},
+      {"Age": "35-44", "Sport": "Australian Football", "Rate": 3.5},
+      {"Age": "45-54", "Sport": "Australian Football", "Rate": 1.8},
+      {"Age": "55-64", "Sport": "Australian Football", "Rate": 0.8},
+      {"Age": "65+",   "Sport": "Australian Football", "Rate": 0.1},
+      {"Age": "15-17", "Sport": "Tennis", "Rate": 7.7},
+      {"Age": "18-24", "Sport": "Tennis", "Rate": 7.2},
+      {"Age": "25-34", "Sport": "Tennis", "Rate": 6.8},
+      {"Age": "35-44", "Sport": "Tennis", "Rate": 6.5},
+      {"Age": "45-54", "Sport": "Tennis", "Rate": 6.1},
+      {"Age": "55-64", "Sport": "Tennis", "Rate": 2.4},
+      {"Age": "65+",   "Sport": "Tennis", "Rate": 1.6}
+    ]
+  },
+
+  "mark": {
+    "type": "line",
+    "point": {
+      "filled": true,
+      "size": 80
+    },
+    "strokeWidth": 2.5
+  },
+
+  "encoding": {
+    "x": {
+      "field": "Age",
+      "type": "ordinal",
+      "title": "Age Group",
+      "sort": ["15-17", "18-24", "25-34", "35-44", "45-54", "55-64", "65+"],
+      "axis": {
+        "labelFontSize": 12,
+        "titleFontSize": 12
+      }
+    },
+    "y": {
+      "field": "Rate",
+      "type": "quantitative",
+      "title": "Participation Rate (%)",
+      "axis": {
+        "labelFontSize": 11,
+        "titleFontSize": 12
+      }
+    },
+    "color": {
+      "field": "Sport",
+      "type": "nominal",
+      "scale": {
+        "domain": ["Australian Football", "Tennis"],
+        "range": ["#e65100", "#1565c0"]
+      },
+      "legend": {
+        "title": "Sport",
+        "titleFontSize": 12,
+        "labelFontSize": 11,
+        "orient": "top-right"
+      }
+    },
+    "tooltip": [
+      { "field": "Sport", "type": "nominal", "title": "Sport" },
+      { "field": "Age", "type": "nominal", "title": "Age Group" },
+      { "field": "Rate", "type": "quantitative", "title": "Participation Rate (%)" }
+    ]
+  },
+
+  "config": {
+    "view": { "stroke": null },
+    "background": "#fafaf7"
+  }
+}

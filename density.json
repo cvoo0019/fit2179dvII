@@ -1,0 +1,77 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "width": 800,
+  "height": 500,
+
+  "title": {
+    "text": "Sport Facility Density Across Victoria",
+    "fontSize": 16,
+    "font": "Georgia",
+    "color": "#1b5e20",
+    "anchor": "start"
+  },
+
+  "projection": {
+    "type": "mercator",
+    "center": [144.5, -36.8],
+    "scale": 4800
+  },
+
+  "layer": [
+    {
+      "data": {
+        "url": "vic_localities.json",
+        "format": {
+          "type": "topojson",
+          "feature": "vic_localities"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": "#e8f5e9",
+        "stroke": "#a5d6a7",
+        "strokeWidth": 0.5
+      }
+    },
+    {
+      "data": {
+        "url": "srv_ifmd_all-facilities.csv"
+      },
+      "transform": [
+        {
+          "filter": "datum.Latitude != null && datum.Longitude != null && datum.Latitude != '' && datum.Longitude != ''"
+        },
+        {
+          "filter": "datum.Latitude > -40 && datum.Latitude < -34 && datum.Longitude > 140 && datum.Longitude < 150"
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "opacity": 0.15,
+        "color": "#2e7d32"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "Longitude",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "Latitude",
+          "type": "quantitative"
+        },
+        "size": { "value": 60 },
+        "tooltip": [
+          { "field": "Facility Name", "type": "nominal", "title": "Facility" },
+          { "field": "Suburb/Town", "type": "nominal", "title": "Suburb" },
+          { "field": "Sports Played", "type": "nominal", "title": "Sport" }
+        ]
+      }
+    }
+  ],
+
+  "config": {
+    "view": { "stroke": null },
+    "background": "#fafaf7"
+  }
+}

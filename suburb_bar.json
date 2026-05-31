@@ -1,0 +1,107 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "width": "container",
+  "height": 400,
+
+  "title": {
+    "text": "Top 15 Suburbs with the Most Sport Facilities",
+    "fontSize": 15,
+    "font": "Georgia",
+    "color": "#1b5e20",
+    "anchor": "start"
+  },
+
+  "data": {
+    "url": "srv_ifmd_all-facilities.csv"
+  },
+
+  "transform": [
+    {
+      "filter": "datum['Suburb/Town'] != null && datum['Suburb/Town'] != ''"
+    },
+    {
+      "aggregate": [
+        {
+          "op": "count",
+          "as": "facility_count"
+        }
+      ],
+      "groupby": ["Suburb/Town"]
+    },
+    {
+      "window": [
+        {
+          "op": "row_number",
+          "as": "rank"
+        }
+      ],
+      "sort": [
+        {
+          "field": "facility_count",
+          "order": "descending"
+        }
+      ]
+    },
+    {
+      "filter": "datum.rank <= 15"
+    }
+  ],
+
+  "mark": {
+    "type": "bar",
+    "cornerRadiusTopRight": 4,
+    "cornerRadiusBottomRight": 4
+  },
+
+  "encoding": {
+    "y": {
+      "field": "Suburb/Town",
+      "type": "nominal",
+      "sort": "-x",
+      "title": "Suburb / Town",
+      "axis": {
+        "labelFontSize": 11,
+        "titleFontSize": 12
+      }
+    },
+    "x": {
+      "field": "facility_count",
+      "type": "quantitative",
+      "title": "Number of Facility Records",
+      "axis": {
+        "labelFontSize": 11,
+        "titleFontSize": 12
+      }
+    },
+    "color": {
+      "field": "facility_count",
+      "type": "quantitative",
+      "scale": {
+        "scheme": "greens"
+      },
+      "legend": null
+    },
+    "tooltip": [
+      {
+        "field": "Suburb/Town",
+        "type": "nominal",
+        "title": "Suburb"
+      },
+      {
+        "field": "facility_count",
+        "type": "quantitative",
+        "title": "Facility Records"
+      }
+    ]
+  },
+
+  "config": {
+    "view": { "stroke": null },
+    "background": "#fafaf7"
+  },
+  "autosize":{
+    "type":"fit",
+    "contains":"padding"
+  }
+}

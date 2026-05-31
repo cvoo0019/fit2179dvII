@@ -1,0 +1,105 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "width": 460,
+  "height": 380,
+
+  "title": {
+    "text": "Male vs Female Rate per Sport (bubble size = total participation)",
+    "fontSize": 14,
+    "font": "Georgia",
+    "color": "#1b5e20",
+    "anchor": "start"
+  },
+
+  "data": {
+    "url": "sport-participation.csv"
+  },
+
+  "transform": [
+    {
+      "filter": "datum.Total != null && datum.Total != '' && test(/%$/, datum.Total)"
+    },
+    {
+      "calculate": "toNumber(slice(datum.Males, 0, length(datum.Males)-1))",
+      "as": "males_num"
+    },
+    {
+      "calculate": "toNumber(slice(datum.Females, 0, length(datum.Females)-1))",
+      "as": "females_num"
+    },
+    {
+      "calculate": "toNumber(slice(datum.Total, 0, length(datum.Total)-1))",
+      "as": "total_num"
+    },
+    {
+      "filter": "datum.total_num >= 1"
+    },
+    {
+      "window": [
+        { "op": "row_number", "as": "rank" }
+      ],
+      "sort": [
+        { "field": "total_num", "order": "descending" }
+      ]
+    },
+    { "filter": "datum.rank <= 25" }
+  ],
+
+  "mark": {
+    "type": "point",
+    "filled": true,
+    "opacity": 0.7
+  },
+
+  "encoding": {
+    "x": {
+      "field": "males_num",
+      "type": "quantitative",
+      "title": "Male Participation Rate (%)",
+      "axis": {
+        "labelFontSize": 11,
+        "titleFontSize": 12
+      }
+    },
+    "y": {
+      "field": "females_num",
+      "type": "quantitative",
+      "title": "Female Participation Rate (%)",
+      "axis": {
+        "labelFontSize": 11,
+        "titleFontSize": 12
+      }
+    },
+    "size": {
+      "field": "total_num",
+      "type": "quantitative",
+      "title": "Total Rate (%)",
+      "scale": { "range": [40, 1200] },
+      "legend": {
+        "titleFontSize": 11,
+        "labelFontSize": 10,
+        "orient": "bottom-right"
+      }
+    },
+    "color": {
+      "field": "total_num",
+      "type": "quantitative",
+      "scale": {
+        "scheme": "greens"
+      },
+      "legend": null
+    },
+    "tooltip": [
+      { "field": "Sport", "type": "nominal", "title": "Sport" },
+      { "field": "Males", "type": "nominal", "title": "Male Rate" },
+      { "field": "Females", "type": "nominal", "title": "Female Rate" },
+      { "field": "Total", "type": "nominal", "title": "Total Rate" }
+    ]
+  },
+
+  "config": {
+    "view": { "stroke": null },
+    "background": "#fafaf7"
+  }
+}
